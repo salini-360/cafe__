@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Brew Café</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0b0b0b;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* LOADER */
+.loader{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  animation:fadeOut 2s 2s forwards;
+}
+
+.loader h1{
+  font-family:'Playfair Display';
+  color:#c9a66b;
+  letter-spacing:3px;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  width:100%;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  padding:20px 8%;
+  background:rgba(0,0,0,0.4);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+nav h2{
+  color:#c9a66b;
+  font-family:'Playfair Display';
+}
+
+nav a{
+  color:#fff;
+  margin:0 15px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#c9a66b;
+}
+
+/* HERO PARALLAX */
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24') center/cover fixed;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+}
+
+.hero::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+  animation:slideUp 2s ease;
+}
+
+.hero h1{
+  font-size:70px;
+  font-family:'Playfair Display';
+  color:#fff;
+}
+
+.hero span{
+  color:#c9a66b;
+}
+
+.hero p{
+  margin:15px 0;
+}
+
+.btn{
+  padding:12px 25px;
+  border:none;
+  background:#c9a66b;
+  color:#000;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* ABOUT */
+section{
+  padding:100px 8%;
+}
+
+.about{
+  display:flex;
+  gap:50px;
+  align-items:center;
+}
+
+.about img{
+  width:400px;
+  border-radius:20px;
+  transition:0.5s;
+  box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+.about img:hover{
+  transform:rotate(-2deg) scale(1.05);
+}
+
+.about h2{
+  font-family:'Playfair Display';
+  color:#c9a66b;
+  font-size:40px;
+}
+
+/* MENU */
+.menu{
+  text-align:center;
+}
+
+.menu h2{
+  font-family:'Playfair Display';
+  font-size:40px;
+  margin-bottom:40px;
+  color:#c9a66b;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:15px;
+  backdrop-filter:blur(10px);
+  transition:0.5s;
+  transform-style:preserve-3d;
+}
+
+.card:hover{
+  transform:translateY(-10px) rotateY(10deg);
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.card h3{
+  margin:10px 0;
+  color:#c9a66b;
+}
+
+/* CONTACT */
+.contact{
+  display:flex;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+form{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+input,textarea{
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  outline:none;
+}
+
+textarea{
+  height:120px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#000;
+  color:#aaa;
+}
+
+/* ANIMATION */
+@keyframes slideUp{
+  from{transform:translateY(50px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+@keyframes fadeOut{
+  to{opacity:0;visibility:hidden;}
+}
+
+/* SCROLL */
+.hidden{
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h1{font-size:40px;}
+  .about{flex-direction:column;}
+  nav a{
+  Display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader">
+  <h1>Velvet Brew</h1>
+</div>
+
+<!-- NAV -->
+<nav>
+  <h2><i class="fa-solid fa-mug-hot"></i> Velvet Brew</h2>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Luxury <span>Coffee</span> Experience</h1>
+    <p>Feel the taste of premium handcrafted coffee</p>
+    <button class="btn">Explore</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about hidden" id="about">
+  <img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff">
+  <div>
+    <h2>Our Story</h2>
+    <p>
+      Velvet Brew Café is a premium coffee experience designed for coffee lovers.
+      We blend tradition with modern taste to create unforgettable moments.
+    </p>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu hidden" id="menu">
+  <h2>Signature Menu</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+      <h3>Espresso Noir</h3>
+      <p>Strong premium roast</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+      <h3>Caramel Latte</h3>
+      <p>Sweet creamy perfection</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735">
+      <h3>Iced Mocha</h3>
+      <p>Cold chocolate coffee fusion</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact hidden" id="contact">
+  <div>
+    <h2 style="color:#c9a66b;font-family:'Playfair Display';">Contact Us</h2>
+    <p>Let’s connect over coffee ☕</p>
+  </div>
+
+  <form>
+    <input type="text" placeholder="Name">
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Message"></textarea>
+    <button class="btn">Send</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Velvet Brew Café | Crafted with elegance ☕
+</footer>
+
+<script>
+// scroll animation
+const hidden = document.querySelectorAll('.hidden');
+
+window.addEventListener('scroll', () => {
+  hidden.forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight - 100){
+      el.classList.add('show');
+    }
+  });
+});
+
+// button scroll
+document.querySelector(".btn").addEventListener("click",()=>{
+  document.querySelector("#menu").scrollIntoView({behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>
